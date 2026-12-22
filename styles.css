@@ -1,0 +1,40 @@
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;color:#132a2c;background:#f5f5ed;--border:#d4ded8;--dark:#103333;--mint:#dcf6e6}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}.wrap{max-width:1050px;margin:auto;padding:0 20px}header{background:var(--dark);color:#fff;padding:23px 0 32px;border-bottom:5px solid #a8ecbf}header h1{font-size:clamp(1.8rem,5vw,3rem);margin:12px 0 2px}header p{margin:0;color:#d8eeea}.identity{font-weight:700}small{border:1px solid #a8ecbf;padding:3px 7px;border-radius:5px;margin-left:8px}main{padding-top:16px!important}h2{font-size:1.12rem;margin:0 0 5px}.panel{background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:14px;padding:16px}.panel p{margin:3px 0 8px;color:#425958}.status,.heading{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.summary>div{background:var(--mint);border-radius:10px;padding:12px;min-width:0}.summary strong{display:block;font-size:clamp(1.03rem,3.8vw,1.75rem);overflow-wrap:anywhere}.summary span,.foot{font-size:.88rem}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px;border-bottom:1px solid #e9eee8;white-space:nowrap}th{font-size:.82rem;color:#425958}button,input,select{font:inherit;min-height:44px;border:1px solid #aac2b8;border-radius:7px;background:#fff;color:#143a36;padding:7px 11px}button{font-weight:650;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.primary{background:#17664a;color:#fff}.form-actions{align-self:end}form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}label{font-size:.9rem;display:grid;gap:3px}input,select{width:100%;min-width:0}.positive{color:#a02926}.negative{color:#176449}#feedback{min-height:1.3em}.foot{padding-bottom:16px;color:#425958}@media(max-width:650px){.wrap{padding:0 11px}.panel{padding:11px}form{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:7px 5px}.summary>div{padding:8px}.summary span{font-size:.77rem}}
+
+/* The local adapter adds cash and cost to Dora's summary. */
+.summary{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.status .actions{align-items:end}
+#feedback[data-error="true"]{color:#982528}
+
+/* The v1 theme and workflow are retained. These rules address touch layouts. */
+html { -webkit-text-size-adjust: 100%; }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.wrap {
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+header { padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+:focus-visible { outline: 2px solid #17664a; outline-offset: 3px; }
+.info-row { margin: 0 0 14px; color: #425958; font-size: .875rem; }
+.info-row summary { min-height: 44px; display: list-item; padding: 10px 0; cursor: pointer; }
+.info-row p { margin: 0 0 7px; }
+#pwa-status { line-height: 1.5; }
+.scroll { max-width: 100%; -webkit-overflow-scrolling: touch; }
+.scroll:focus { outline: 2px solid #17664a; outline-offset: 1px; }
+input, select { font-size: 16px; }
+.status .actions label { min-width: 0; }
+form > *, .panel { min-width: 0; }
+@media (max-width: 650px) {
+  .wrap {
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+  }
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summary > :first-child { grid-column: 1 / -1; }
+  .status .actions { width: 100%; }
+  .status .actions > label { flex: 1 1 120px; }
+  .form-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 350px) {
+  .status .actions > * { width: 100%; }
+  form { grid-template-columns: minmax(0, 1fr); }
+}

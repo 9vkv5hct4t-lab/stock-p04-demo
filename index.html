@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>股票投資管理｜假資料 PWA 候選</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<meta name="theme-color" content="#103333">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<header><div class="wrap"><p class="identity">PWA 候選・沿用本機 v1</p><h1>股票投資管理</h1><p>示範行情・本機未同步・非正式帳本</p></div></header>
+<main class="wrap">
+<div class="info-row">
+<p role="status" id="pwa-status">正在檢查離線頁面。</p>
+<details><summary>如何加入主畫面</summary><p>在 Safari 使用分享選單，選「加入主畫面」。若顯示「以網頁 App 開啟」，請啟用後加入。此頁只供假資料操作。</p></details>
+</div>
+<section class="panel status" aria-label="示範證券帳戶">
+<div><h2>示範證券帳戶</h2><p id="baseline"></p></div>
+<div class="actions">
+<label>切換帳戶<select id="account"><option value="A">示範 A</option><option value="B">示範 B</option></select></label>
+<button type="button" id="reset">重設本機假資料</button>
+</div>
+</section>
+<section class="summary" aria-label="本帳戶投資摘要">
+<div><span>現金餘額</span><strong id="cash"></strong></div>
+<div><span>持股成本</span><strong id="cost"></strong></div>
+<div><span>持股市值</span><strong id="value"></strong></div>
+<div><span>已實現損益</span><strong id="realized"></strong></div>
+<div><span>未實現損益</span><strong id="unrealized"></strong></div>
+</section>
+<section class="panel"><h2>新增或編輯模擬交易</h2><p>費與稅請填本筆假資料，無費用填 0。</p>
+<form id="trade" autocomplete="off">
+<label>交易日期<input type="date" name="date" required min="2026-12-01"></label>
+<label>模擬標的<select name="symbol"><option value="SYN-X">合成標的 X</option><option value="SYN-Y">合成標的 Y</option></select></label>
+<label>買賣別<select name="side"><option value="BUY">買進</option><option value="SELL">賣出</option></select></label>
+<label>股數<input name="qty" inputmode="numeric" required pattern="[1-9][0-9]{0,15}" maxlength="16"></label>
+<label>每股成交價<input name="price" inputmode="decimal" required pattern="[0-9]{1,12}([.][0-9]{1,2})?" maxlength="15"></label>
+<label>手續費<input name="fee" inputmode="decimal" required pattern="[0-9]{1,12}([.][0-9]{1,2})?" maxlength="15" value="0"></label>
+<label>交易稅<input name="tax" inputmode="decimal" required pattern="[0-9]{1,12}([.][0-9]{1,2})?" maxlength="15" value="0"></label>
+<div class="actions form-actions"><button type="submit" class="primary" id="submit">記錄模擬交易</button><button type="button" id="cancel" hidden>取消編輯</button></div>
+</form><p id="feedback" aria-live="polite"></p></section>
+<section class="panel"><h2>持股與示範行情</h2><p>固定示範價（TWD／股）：合成標的 X 130，合成標的 Y 80。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="持股明細"><table><thead><tr><th>標的</th><th>股數</th><th>持股成本</th><th>示範價</th><th>市值</th><th>未實現損益</th></tr></thead><tbody id="holdings"></tbody></table></div></section>
+<section class="panel"><h2>交易紀錄</h2><div class="scroll" tabindex="0" role="region" aria-label="交易紀錄明細"><table><thead><tr><th>交易日期</th><th>標的</th><th>買賣</th><th>股數</th><th>成交價</th><th>費用／稅</th><th>操作</th></tr></thead><tbody id="history"></tbody></table></div></section>
+<p class="foot">本頁離開或重新整理即還原假資料。簡易報酬率待確認（POLICY_PENDING）。</p>
+</main>
+<script src="./demo.js" defer></script>
+<script src="./start.js" defer></script>
+</body></html>

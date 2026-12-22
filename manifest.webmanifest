@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "股票投資管理｜假資料示範",
+  "short_name": "股票假資料",
+  "description": "僅供操作測試的股票投資管理假資料頁面。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5ed",
+  "theme_color": "#103333",
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
