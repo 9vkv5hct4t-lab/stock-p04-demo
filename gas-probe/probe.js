@@ -17,7 +17,26 @@
     if (wrongSource) return '收到初次訊息，但來源窗口不符';
     return phase;
   };
-  const show = () => { status.textContent = '診斷版 D1｜' + diagnostic() + '。'; };
+  const show = () => { status.textContent = '診斷版 D2｜' + diagnostic() + '。'; };
+  // WindowProxy identity, not a claimed URL or caller-supplied identity.
+  // The HTML standard allows limited cross-origin access to Window.top.
+  // Direct-frame identity remains a valid fallback on implementations that
+  // do not expose top; only descendants of THIS opened popup can pass.
+  const popupMembership = (source, popup) => {
+    if (!source || !popup || source === popup || source === window) return {ok:false};
+    let unreadable = false;
+    try {
+      const top = source.top;
+      if (top) return {ok:top === popup};
+    } catch (_) { unreadable = true; }
+    try {
+      const count = Math.min(popup.length, 8);
+      for (let i = 0; i < count; i++) {
+        if (popup.frames[i] === source) return {ok:true};
+      }
+    } catch (_) { unreadable = true; }
+    return {ok:false, unreadable};
+  };
   const nonce = () => Array.from(crypto.getRandomValues(new Uint8Array(32)),
     n => n.toString(16).padStart(2, '0')).join('');
 
@@ -42,7 +61,7 @@
     deployField.value = '';
     originField.value = '';
     if (!popup) { stop('瀏覽器未開啟測試視窗。'); return; }
-    active = {popup, origin, kind:kindField.value, timeout:setTimeout(() => stop('診斷版 D1｜握手逾時：' + diagnostic() + '。'), 120000)};
+    active = {popup, origin, kind:kindField.value, timeout:setTimeout(() => stop('診斷版 D2｜握手逾時：' + diagnostic() + '。'), 120000)};
     show();
   });
   addEventListener('message', event => {
@@ -51,24 +70,16 @@
     if (event.origin !== s.origin) {
       if (!s.peer && event.data.type === 'P04_HELLO' && /^[0-9a-f]{64}$/.test(event.data.hello || '')) {
         // A diagnostic alone cannot establish trust. Count only a frame of this popup.
-        try {
-          const count = Math.min(s.popup.length, 8);
-          for (let i = 0; i < count; i++) {
-            if (s.popup.frames[i] === event.source) { wrongOrigin = true; show(); break; }
-          }
-        } catch (_) { /* Ignore an inaccessible, untrusted origin. */ }
+        if (popupMembership(event.source, s.popup).ok) { wrongOrigin = true; show(); }
       }
       return;
     }
     if (!s.peer && event.data.type === 'P04_HELLO' && /^[0-9a-f]{64}$/.test(event.data.hello || '')) {
-      let belongs = false;
-      try {
-        const count = Math.min(s.popup.length, 8);
-        for (let i = 0; i < count; i++) {
-          if (s.popup.frames[i] === event.source) belongs = true;
-        }
-      } catch (_) { stop('來源窗口無法驗證。'); return; }
-      if (!belongs) { wrongSource = true; show(); return; }
+      const membership = popupMembership(event.source, s.popup);
+      if (!membership.ok) {
+        if (membership.unreadable) { stop('診斷版 D2｜來源窗口無法驗證。'); return; }
+        wrongSource = true; show(); return;
+      }
       s.peer = event.source;
       s.hello = event.data.hello;
       s.challenge = nonce();
@@ -78,6 +89,7 @@
       return;
     }
     if (s.peer !== event.source || event.data.hello !== s.hello || event.data.challenge !== s.challenge) return;
+    if (!popupMembership(event.source, s.popup).ok) { stop('診斷版 D2｜來源窗口歸屬失效。'); return; }
     if (event.data.type === 'P04_SERVER_CHALLENGE' && !s.echoed &&
         /^[0-9a-f]{64}$/.test(event.data.serverChallenge || '')) {
       s.echoed = true;
@@ -89,6 +101,6 @@
     }
     if (s.echoed && event.data.type === 'P04_VERIFIED') stop('Google 身分與此窗口的接線已驗證。');
   });
-  status.textContent = '診斷版 D1｜準備驗證。';
+  status.textContent = '診斷版 D2｜準備驗證。';
   if (!navigator.onLine) stop('離線時停止測試。');
 })();
