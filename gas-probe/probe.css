@@ -1,5 +1,0 @@
-body { margin: 1rem; color: #14233b; background: #f5f8fc; font: 1rem system-ui, sans-serif; }
-main { margin: 2rem auto; max-width: 32rem; }
-label { display: block; margin: 1rem 0; }
-input { box-sizing: border-box; display: block; width: 100%; margin-top: .35rem; }
-input, button { padding: .65rem; font: inherit; }
